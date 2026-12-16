@@ -1,0 +1,87 @@
+{
+  "username": "MominurIslamRoby",
+  "name": "ROBY",
+  "fullName": "Mominur Islam Roby",
+  "role": "Full-stack Developer · AI & Software Engineering",
+  "location": "Bangladesh",
+  "accent": "#E1141A",
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/MominurIslamRoby"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/mominur-islam-roby/"
+    },
+    {
+      "label": "Portfolio",
+      "url": "https://mominurislamroby.com/"
+    }
+  ],
+  "stack": [
+    "C#",
+    ".NET",
+    "React",
+    "TypeScript",
+    "JavaScript",
+    "Python",
+    "FastAPI",
+    "Node.js",
+    "PostgreSQL",
+    "SQL Server",
+    "Firebase",
+    "Tailwind CSS",
+    "Git",
+    "GitHub",
+    "Figma",
+    "PyTorch"
+  ],
+  "projects": [
+    {
+      "name": "ExplainCXR",
+      "url": "https://github.com/MominurIslamRoby/ExplainCXR",
+      "description": "Explainable multi-label chest X-ray research framework.",
+      "language": "Python",
+      "tags": [
+        "Deep Learning",
+        "PyTorch",
+        "Research"
+      ],
+      "private": true
+    },
+    {
+      "name": "Jonoshomadhan",
+      "url": "https://github.com/MominurIslamRoby/Jonoshomadhan",
+      "description": "Citizen service request and work-order management desktop system.",
+      "language": "Python",
+      "tags": [
+        "Tkinter",
+        "Civic Tech",
+        "JSON"
+      ]
+    },
+    {
+      "name": "Vizora AI",
+      "url": "https://github.com/MominurIslamRoby/Vizora-AI",
+      "description": "AI-powered data visualization application.",
+      "language": "TypeScript",
+      "tags": [
+        "React",
+        "AI",
+        "Visualization"
+      ]
+    },
+    {
+      "name": "StoreMate",
+      "url": "https://github.com/MominurIslamRoby/StoreMate-Smart-Management-for-Modern-Stores",
+      "description": "Store management system for inventory, sales and invoicing.",
+      "language": "C#",
+      "tags": [
+        ".NET",
+        "SQL Server",
+        "Desktop"
+      ]
+    }
+  ]
+}
