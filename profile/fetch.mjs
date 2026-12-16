@@ -65,7 +65,7 @@ await writeFile(`${out}/github.json`,JSON.stringify(data,null,2)+"\n");
 if(user.avatar_url){
   try{
     const imageResponse=await fetch(user.avatar_url,{headers:{"User-Agent":"MominurIslamRoby-profile"}});
-    if(imageResponse.ok) await writeFile(`${out}/avatar.png`,Buffer.from(await imageResponse.arrayBuffer()));
+    if(imageResponse.ok) await writeFile(`${out}/avatar.img`,Buffer.from(await imageResponse.arrayBuffer()));
   }catch{}
 }
 console.log(`Fetched GitHub data for @${config.username}: ${visibleRepos.length} public non-fork repositories.`);
