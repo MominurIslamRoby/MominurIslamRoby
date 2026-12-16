@@ -29,7 +29,6 @@ async function save(name,draw){
   await writeFile(`${out}/${name}.${mode}.svg`,svg);
  }
 }
-const avatarPath="profile/data/avatar.png";
 const avatarPath="profile/data/dot-portrait.svg";
 let avatar='<text x="192" y="205" text-anchor="middle" font-size="76" font-weight="800" fill="#FF4658">MR</text>';
 if(existsSync(avatarPath)) avatar=await readFile(avatarPath,"utf8");
