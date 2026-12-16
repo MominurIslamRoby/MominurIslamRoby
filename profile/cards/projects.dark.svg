@@ -1,6 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320"><defs><style>
-@keyframes pop{0%,8%{opacity:0;transform:translateY(7px)}22%,78%{opacity:1;transform:translateY(0)}92%,100%{opacity:0}}
-@keyframes sweep{0%,15%{opacity:0;transform:translateX(-40px)}35%,75%{opacity:.55;transform:translateX(500px)}100%{opacity:0;transform:translateX(800px)}}
-.tile{animation:pop 12s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-@media(prefers-reduced-motion:reduce){.tile{animation:none;opacity:1;transform:none}.sweep{display:none}}
-</style></defs><rect width="100%" height="100%" rx="22" fill="#140A0B"/><rect x="1" y="1" width="1278" height="318" rx="21" fill="none" stroke="#2E1A1C"/> <text x="42" y="48" font-family="monospace" font-size="20" fill="#E1141A">SELECTED BUILDS / PROJECTS</text><rect x="42" y="75" width="580" height="92" rx="12" fill="#24100F" stroke="#2E1A1C"/><text x="62" y="105" font-family="monospace" font-size="18" font-weight="bold" fill="#FBF3EC">Roby Portfolio</text><text x="62" y="129" font-family="monospace" font-size="12" fill="#A98F8B">A glass-style 3D developer portfolio.</text><text x="62" y="151" font-family="monospace" font-size="11" fill="#E1141A">HTML · Portfolio / 3D UI / Web</text><rect x="652" y="75" width="580" height="92" rx="12" fill="#24100F" stroke="#2E1A1C"/><text x="672" y="105" font-family="monospace" font-size="18" font-weight="bold" fill="#FBF3EC">ExplainCXR</text><text x="672" y="129" font-family="monospace" font-size="12" fill="#A98F8B">Explainable and uncertainty-aware chest X-ray classification researc</text><text x="672" y="151" font-family="monospace" font-size="11" fill="#E1141A">Python · Deep Learning / PyTorch / Grad-CAM</text><rect x="42" y="187" width="580" height="92" rx="12" fill="#24100F" stroke="#2E1A1C"/><text x="62" y="217" font-family="monospace" font-size="18" font-weight="bold" fill="#FBF3EC">Vizora AI</text><text x="62" y="241" font-family="monospace" font-size="12" fill="#A98F8B">An AI-powered data visualization project.</text><text x="62" y="263" font-family="monospace" font-size="11" fill="#E1141A">TypeScript · AI / Visualization / Web</text><rect x="652" y="187" width="580" height="92" rx="12" fill="#24100F" stroke="#2E1A1C"/><text x="672" y="217" font-family="monospace" font-size="18" font-weight="bold" fill="#FBF3EC">Jonoshomadhan</text><text x="672" y="241" font-family="monospace" font-size="12" fill="#A98F8B">Citizen issue tracking and work-order management.</text><text x="672" y="263" font-family="monospace" font-size="11" fill="#E1141A">Python · Tkinter / Civic Tech / JSON</text><rect x="42" y="299" width="580" height="92" rx="12" fill="#24100F" stroke="#2E1A1C"/><text x="62" y="329" font-family="monospace" font-size="18" font-weight="bold" fill="#FBF3EC">StoreMate</text><text x="62" y="353" font-family="monospace" font-size="12" fill="#A98F8B">Desktop store management for inventory, sales and invoices.</text><text x="62" y="375" font-family="monospace" font-size="11" fill="#E1141A">C# · .NET / SQL Server / Desktop</text><rect x="652" y="299" width="580" height="92" rx="12" fill="#24100F" stroke="#2E1A1C"/><text x="672" y="329" font-family="monospace" font-size="18" font-weight="bold" fill="#FBF3EC">Scientific Calculator</text><text x="672" y="353" font-family="monospace" font-size="12" fill="#A98F8B">A web-based scientific calculator with DEG/RAD modes.</text><text x="672" y="375" font-family="monospace" font-size="11" fill="#E1141A">JavaScript · React / Vite / Tailwind</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="490" viewBox="0 0 1280 490">
+ <defs><linearGradient id="glow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FF4658" stop-opacity=".25"/><stop offset="1" stop-color="#FF4658" stop-opacity="0"/></linearGradient></defs>
+ <rect width="100%" height="100%" rx="24" fill="#10131B"/><rect x="1" y="1" width="1278" height="488" rx="23" fill="none" stroke="#293244"/>
+ <style>text{letter-spacing:.1px}</style>
+ <text x="38" y="48" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="800" fill="#FF4658" >03  /  SELECTED PROJECTS</text>
+ 
+ <rect x="38" y="72" width="582" height="108" rx="15" fill="#171C27" stroke="#293244"/>
+ <circle cx="68" cy="103" r="13" fill="#321D29" stroke="#FF4658"/>
+ <text x="68" y="108" text-anchor="middle" font-size="13" font-weight="800" fill="#FF4658">1</text>
+ <text x="94" y="108" font-size="19" font-weight="750" fill="#F4F6FB">Roby Portfolio</text>
+ <text x="60" y="139" font-size="13" fill="#A7B1C2">A glass-style 3D developer portfolio.</text>
+ <text x="60" y="163" font-size="11" font-weight="700" fill="#FF4658">HTML  •  Portfolio  /  3D UI  /  Web</text>
+ <rect x="648" y="72" width="582" height="108" rx="15" fill="#171C27" stroke="#293244"/>
+ <circle cx="678" cy="103" r="13" fill="#321D29" stroke="#FF4658"/>
+ <text x="678" y="108" text-anchor="middle" font-size="13" font-weight="800" fill="#FF4658">2</text>
+ <text x="704" y="108" font-size="19" font-weight="750" fill="#F4F6FB">ExplainCXR</text>
+ <text x="670" y="139" font-size="13" fill="#A7B1C2">Explainable and uncertainty-aware chest X-ray classification research.</text>
+ <text x="670" y="163" font-size="11" font-weight="700" fill="#FF4658">Python  •  Deep Learning  /  PyTorch  /  Grad-CAM</text>
+ <rect x="38" y="200" width="582" height="108" rx="15" fill="#171C27" stroke="#293244"/>
+ <circle cx="68" cy="231" r="13" fill="#321D29" stroke="#FF4658"/>
+ <text x="68" y="236" text-anchor="middle" font-size="13" font-weight="800" fill="#FF4658">3</text>
+ <text x="94" y="236" font-size="19" font-weight="750" fill="#F4F6FB">Vizora AI</text>
+ <text x="60" y="267" font-size="13" fill="#A7B1C2">An AI-powered data visualization project.</text>
+ <text x="60" y="291" font-size="11" font-weight="700" fill="#FF4658">TypeScript  •  AI  /  Visualization  /  Web</text>
+ <rect x="648" y="200" width="582" height="108" rx="15" fill="#171C27" stroke="#293244"/>
+ <circle cx="678" cy="231" r="13" fill="#321D29" stroke="#FF4658"/>
+ <text x="678" y="236" text-anchor="middle" font-size="13" font-weight="800" fill="#FF4658">4</text>
+ <text x="704" y="236" font-size="19" font-weight="750" fill="#F4F6FB">Jonoshomadhan</text>
+ <text x="670" y="267" font-size="13" fill="#A7B1C2">Citizen issue tracking and work-order management.</text>
+ <text x="670" y="291" font-size="11" font-weight="700" fill="#FF4658">Python  •  Tkinter  /  Civic Tech  /  JSON</text>
+ <rect x="38" y="328" width="582" height="108" rx="15" fill="#171C27" stroke="#293244"/>
+ <circle cx="68" cy="359" r="13" fill="#321D29" stroke="#FF4658"/>
+ <text x="68" y="364" text-anchor="middle" font-size="13" font-weight="800" fill="#FF4658">5</text>
+ <text x="94" y="364" font-size="19" font-weight="750" fill="#F4F6FB">StoreMate</text>
+ <text x="60" y="395" font-size="13" fill="#A7B1C2">Desktop store management for inventory, sales and invoices.</text>
+ <text x="60" y="419" font-size="11" font-weight="700" fill="#FF4658">C#  •  .NET  /  SQL Server  /  Desktop</text>
+ <rect x="648" y="328" width="582" height="108" rx="15" fill="#171C27" stroke="#293244"/>
+ <circle cx="678" cy="359" r="13" fill="#321D29" stroke="#FF4658"/>
+ <text x="678" y="364" text-anchor="middle" font-size="13" font-weight="800" fill="#FF4658">6</text>
+ <text x="704" y="364" font-size="19" font-weight="750" fill="#F4F6FB">Scientific Calculator</text>
+ <text x="670" y="395" font-size="13" fill="#A7B1C2">A web-based scientific calculator with DEG/RAD modes.</text>
+ <text x="670" y="419" font-size="11" font-weight="700" fill="#FF4658">JavaScript  •  React  /  Vite  /  Tailwind</text>
+ </svg>
