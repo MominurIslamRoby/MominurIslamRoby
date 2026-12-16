@@ -1,130 +1,75 @@
-<h1 align="center">Hi, I'm Mominur Islam Roby 👋</h1>
-
 <p align="center">
-  <img 
-    src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&duration=3000&pause=800&color=F72585&center=true&vCenter=true&width=800&lines=Software+Engineer;C%23+%7C+React+%7C+TypeScript+%7C+FastAPI;Building+Full-Stack+%26+AI-Integrated+Apps;Clean+Code.+Real+Products."
-    alt="Typing SVG"
-  />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=20&duration=2800&pause=900&color=E1141A&center=true&vCenter=true&width=650&lines=HELLO%2C+I'M+MOMINUR+ISLAM+ROBY;FULL-STACK+DEVELOPER;BUILDING+SOFTWARE+THAT+SOLVES+REAL+PROBLEMS" alt="Animated introduction" />
 </p>
 
 <p align="center">
-  <img src="https://komarev.com/ghpvc/?username=MominurIslamRoby&style=for-the-badge&color=F72585&label=PROFILE+VIEWS" />
-  <img src="https://img.shields.io/github/followers/MominurIslamRoby?style=for-the-badge&color=7209B7&labelColor=000000" />
+  <a href="https://github.com/MominurIslamRoby">GitHub</a> ·
+  <a href="https://www.linkedin.com/in/mominur-islam-roby/">LinkedIn</a> ·
+  <a href="https://mominurislamroby.com/">Portfolio</a>
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/mominur-islam-roby/">
-    <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" />
-  </a>
-  <a href="https://twitter.com/Mominur__Roby">
-    <img src="https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white" />
-  </a>
-  <a href="https://mominurislamroby.com/">
-    <img src="https://img.shields.io/badge/Portfolio-F72585?style=for-the-badge&logo=googlechrome&logoColor=white" />
-  </a>
+  <sub>AN INTERACTIVE-LOOKING PROFILE, BUILT FROM SVG CONTRIBUTION SQUARES</sub>
 </p>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:F72585,100:7209B7&height=120&section=header" width="100%"/>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/header.dark.svg">
+  <img src="./profile/cards/header.light.svg" alt="Pixel-square profile header for Mominur Islam Roby" width="100%">
+</picture>
 
----
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/about.dark.svg">
+  <img src="./profile/cards/about.light.svg" alt="About Roby, styled as a Git commit log" width="100%">
+</picture>
 
-### 👨‍💻 About Me
-
-```yaml
-me = {
-  role: "Software Engineer",
-  stack: ["C#", "React", "TypeScript", "FastAPI", "Python"],
-  shipped: "StoreMate — smart store management system with automated PDF/QR invoicing",
-  focus: "AI-integrated full-stack applications",
-  motto: "Clean architecture > clever hacks"
-}
-```
-
-🔗 Portfolio: **[mominurislamroby.com](https://mominurislamroby.com/)**
-
----
-
-### 🛠 Tech Stack
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=cs,dotnet,react,ts,js,python,fastapi,html,css,tailwind,git,github,figma,linux&theme=dark" />
-</p>
-
----
-
-### 🚀 Featured Projects
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stack.dark.svg">
+  <img src="./profile/cards/stack.light.svg" alt="Technology stack" width="100%">
+</picture>
 
 <table>
   <tr>
     <td width="50%">
-      <h4>🏪 StoreMate</h4>
-      <p>Smart store management system — inventory tracking, sales handling, and automated PDF invoice generation with QR codes.</p>
-      <b>Stack:</b> C#<br/>
-      <a href="https://github.com/MominurIslamRoby/StoreMate-Smart-Management-for-Modern-Stores">View Repo →</a>
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats.dark.svg">
+        <img src="./profile/cards/stats.light.svg" alt="Public GitHub statistics" width="100%">
+      </picture>
     </td>
     <td width="50%">
-      <h4>📊 Vizora AI</h4>
-      <p>A fully functional web app for visualizing data, built end-to-end with a modern TypeScript stack.</p>
-      <b>Stack:</b> TypeScript<br/>
-      <a href="https://github.com/MominurIslamRoby/Vizora-AI">View Repo →</a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%">
-      <h4>🧮 Scientific Calculator</h4>
-      <p>A React + Vite + Tailwind scientific calculator with DEG/RAD modes, deployed on GitHub Pages.</p>
-      <b>Stack:</b> React, Vite, Tailwind<br/>
-      <a href="https://github.com/MominurIslamRoby/scientific-calculator">View Repo →</a>
-    </td>
-    <td width="50%">
-      <h4>🎓 EduCore LMS</h4>
-      <p>Enterprise-level University Portal & Learning Management System — full UI/UX design in Figma.</p>
-      <b>Stack:</b> Figma / UI-UX<br/>
-      <a href="https://github.com/MominurIslamRoby/EduCore-University-Portal-LMS">View Repo →</a>
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages.dark.svg">
+        <img src="./profile/cards/languages.light.svg" alt="Programming language composition estimate" width="100%">
+      </picture>
     </td>
   </tr>
 </table>
 
----
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak.dark.svg">
+  <img src="./profile/cards/streak.light.svg" alt="GitHub contribution activity" width="100%">
+</picture>
 
-### ⚡ Skills Proficiency
-
-<p align="left">
-  <img src="https://img.shields.io/badge/C%23-85%25-F72585?style=for-the-badge&logo=csharp&logoColor=white&labelColor=1a1a2e" />
-  <img src="https://img.shields.io/badge/React-80%25-7209B7?style=for-the-badge&logo=react&logoColor=white&labelColor=1a1a2e" />
-</p>
-<p align="left">
-  <img src="https://img.shields.io/badge/TypeScript-75%25-F72585?style=for-the-badge&logo=typescript&logoColor=white&labelColor=1a1a2e" />
-  <img src="https://img.shields.io/badge/FastAPI-70%25-7209B7?style=for-the-badge&logo=fastapi&logoColor=white&labelColor=1a1a2e" />
-</p>
-<p align="left">
-  <img src="https://img.shields.io/badge/Python-70%25-F72585?style=for-the-badge&logo=python&logoColor=white&labelColor=1a1a2e" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-80%25-7209B7?style=for-the-badge&logo=tailwindcss&logoColor=white&labelColor=1a1a2e" />
-</p>
-
-### 🔥 Contribution Heatmap
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/projects.dark.svg">
+  <img src="./profile/cards/projects.light.svg" alt="Featured public projects" width="100%">
+</picture>
 
 <p align="center">
-  <img src="https://ghchart.rshah.org/F72585/MominurIslamRoby" alt="Mominur's GitHub Contribution Chart" width="100%" />
+  <a href="https://github.com/MominurIslamRoby/scientific-calculator">Scientific Calculator</a> ·
+  <a href="https://github.com/MominurIslamRoby/Jonoshomadhan">Jonoshomadhan</a> ·
+  <a href="https://github.com/MominurIslamRoby/Vizora-AI">Vizora AI</a> ·
+  <a href="https://github.com/MominurIslamRoby/StoreMate-Smart-Management-for-Modern-Stores">StoreMate</a>
 </p>
-
----
-
-### 🌐 Connect With Me
 
 <p align="center">
-  <a href="https://github.com/MominurIslamRoby">
-    <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" />
-  </a>
-  <a href="https://www.linkedin.com/in/mominur-islam-roby/">
-    <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" />
-  </a>
-  <a href="https://twitter.com/Mominur__Roby">
-    <img src="https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white" />
-  </a>
-  <a href="https://mominurislamroby.com/">
-    <img src="https://img.shields.io/badge/Portfolio-F72585?style=for-the-badge&logo=googlechrome&logoColor=white" />
-  </a>
+  <a href="https://github.com/MominurIslamRoby"><img src="https://img.shields.io/badge/GitHub-Visit%20Profile-E1141A?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"></a>
+  <a href="https://www.linkedin.com/in/mominur-islam-roby/"><img src="https://img.shields.io/badge/LinkedIn-Connect-E1141A?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+  <a href="https://mominurislamroby.com/"><img src="https://img.shields.io/badge/Portfolio-Explore-E1141A?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio"></a>
 </p>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:7209B7,100:F72585&height=120&section=footer" width="100%"/>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/footer.dark.svg">
+  <img src="./profile/cards/footer.light.svg" alt="Everything up-to-date" width="100%">
+</picture>
+
+<sub>Cards refresh automatically each day through GitHub Actions. Metrics use public GitHub data; unavailable values are shown as a dash rather than fabricated.</sub>
