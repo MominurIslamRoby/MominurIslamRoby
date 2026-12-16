@@ -1,58 +1,138 @@
 {
   "username": "MominurIslamRoby",
-  "name": "ROBY",
   "fullName": "Mominur Islam Roby",
-  "role": "Full-stack Developer · AI & Software Engineering",
+  "role": "Full-Stack Developer | AI & Software Engineering",
   "location": "Bangladesh",
-  "accent": "#E1141A",
-  "links": [
-    {
-      "label": "GitHub",
-      "url": "https://github.com/MominurIslamRoby"
-    },
-    {
-      "label": "LinkedIn",
-      "url": "https://www.linkedin.com/in/mominur-islam-roby/"
-    },
-    {
-      "label": "Portfolio",
-      "url": "https://mominurislamroby.com/"
-    }
-  ],
+  "accent": "#E11D2E",
+  "social": {
+    "github": "https://github.com/MominurIslamRoby",
+    "linkedin": "https://www.linkedin.com/in/mominur-islam-roby/",
+    "portfolio": "https://github.com/MominurIslamRoby/roby-portfolio"
+  },
   "stack": [
-    "C#",
-    ".NET",
-    "React",
-    "TypeScript",
-    "JavaScript",
-    "Python",
-    "FastAPI",
-    "Node.js",
-    "PostgreSQL",
-    "SQL Server",
-    "Firebase",
-    "Tailwind CSS",
-    "Git",
-    "GitHub",
-    "Figma",
-    "PyTorch"
+    {
+      "name": "Python",
+      "logo": "python",
+      "color": "3776AB"
+    },
+    {
+      "name": "JavaScript",
+      "logo": "javascript",
+      "color": "F7DF1E"
+    },
+    {
+      "name": "TypeScript",
+      "logo": "typescript",
+      "color": "3178C6"
+    },
+    {
+      "name": "React",
+      "logo": "react",
+      "color": "61DAFB"
+    },
+    {
+      "name": "Node.js",
+      "logo": "nodedotjs",
+      "color": "5FA04E"
+    },
+    {
+      "name": "FastAPI",
+      "logo": "fastapi",
+      "color": "009688"
+    },
+    {
+      "name": "C#",
+      "logo": "csharp",
+      "color": "512BD4"
+    },
+    {
+      "name": ".NET",
+      "logo": "dotnet",
+      "color": "512BD4"
+    },
+    {
+      "name": "PostgreSQL",
+      "logo": "postgresql",
+      "color": "4169E1"
+    },
+    {
+      "name": "SQL Server",
+      "logo": "microsoftsqlserver",
+      "color": "CC2927"
+    },
+    {
+      "name": "Firebase",
+      "logo": "firebase",
+      "color": "DD2C00"
+    },
+    {
+      "name": "Tailwind CSS",
+      "logo": "tailwindcss",
+      "color": "06B6D4"
+    },
+    {
+      "name": "Git",
+      "logo": "git",
+      "color": "F05032"
+    },
+    {
+      "name": "GitHub",
+      "logo": "github",
+      "color": "181717"
+    },
+    {
+      "name": "Figma",
+      "logo": "figma",
+      "color": "F24E1E"
+    },
+    {
+      "name": "PyTorch",
+      "logo": "pytorch",
+      "color": "EE4C2C"
+    }
   ],
   "projects": [
     {
-      "name": "Scientific Calculator",
-      "url": "https://github.com/MominurIslamRoby/scientific-calculator",
-      "description": "A browser-based scientific calculator with DEG/RAD modes.",
-      "language": "JavaScript",
+      "name": "Roby Portfolio",
+      "repo": "roby-portfolio",
+      "url": "https://github.com/MominurIslamRoby/roby-portfolio",
+      "description": "A glass-style 3D developer portfolio.",
+      "language": "HTML",
       "tags": [
-        "React",
-        "Vite",
-        "Tailwind"
+        "Portfolio",
+        "3D UI",
+        "Web"
+      ]
+    },
+    {
+      "name": "ExplainCXR",
+      "repo": "ExplainCXR",
+      "url": "https://github.com/MominurIslamRoby/ExplainCXR",
+      "description": "Explainable and uncertainty-aware chest X-ray classification research.",
+      "language": "Python",
+      "tags": [
+        "Deep Learning",
+        "PyTorch",
+        "Grad-CAM"
+      ]
+    },
+    {
+      "name": "Vizora AI",
+      "repo": "Vizora-AI",
+      "url": "https://github.com/MominurIslamRoby/Vizora-AI",
+      "description": "An AI-powered data visualization project.",
+      "language": "TypeScript",
+      "tags": [
+        "AI",
+        "Visualization",
+        "Web"
       ]
     },
     {
       "name": "Jonoshomadhan",
+      "repo": "Jonoshomadhan",
       "url": "https://github.com/MominurIslamRoby/Jonoshomadhan",
-      "description": "Citizen service request and work-order management desktop system.",
+      "description": "Citizen issue tracking and work-order management.",
       "language": "Python",
       "tags": [
         "Tkinter",
@@ -61,25 +141,27 @@
       ]
     },
     {
-      "name": "Vizora AI",
-      "url": "https://github.com/MominurIslamRoby/Vizora-AI",
-      "description": "AI-powered data visualization application.",
-      "language": "TypeScript",
-      "tags": [
-        "React",
-        "AI",
-        "Visualization"
-      ]
-    },
-    {
       "name": "StoreMate",
+      "repo": "StoreMate-Smart-Management-for-Modern-Stores",
       "url": "https://github.com/MominurIslamRoby/StoreMate-Smart-Management-for-Modern-Stores",
-      "description": "Store management system for inventory, sales and invoicing.",
+      "description": "Desktop store management for inventory, sales and invoices.",
       "language": "C#",
       "tags": [
         ".NET",
         "SQL Server",
         "Desktop"
+      ]
+    },
+    {
+      "name": "Scientific Calculator",
+      "repo": "scientific-calculator",
+      "url": "https://github.com/MominurIslamRoby/scientific-calculator",
+      "description": "A web-based scientific calculator with DEG/RAD modes.",
+      "language": "JavaScript",
+      "tags": [
+        "React",
+        "Vite",
+        "Tailwind"
       ]
     }
   ]
