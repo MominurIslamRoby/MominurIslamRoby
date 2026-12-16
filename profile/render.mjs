@@ -3,43 +3,90 @@ import { existsSync } from "node:fs";
 import { Buffer } from "node:buffer";
 import config from "./config.json" with { type: "json" };
 
-const data = JSON.parse(await readFile("profile/data/github.json","utf8"));
+const data = JSON.parse(await readFile("profile/data/github.json", "utf8"));
 const out = "profile/cards";
-await mkdir(out,{recursive:true});
+await mkdir(out, { recursive: true });
 const themes = {
- dark:{bg:"#140A0B",border:"#2E1A1C",text:"#FBF3EC",muted:"#A98F8B",empty:"#24100F",mid:"#9A1218",accent:"#E1141A",bright:"#FF5A5E"},
- light:{bg:"#FBF3EC",border:"#EAD3CC",text:"#1E0B0C",muted:"#7A5E5A",empty:"#F1E2DD",mid:"#F08A80",accent:"#E1141A",bright:"#9A0B10"}
+  dark: { bg:"#10131B", panel:"#171C27", border:"#293244", text:"#F4F6FB", muted:"#A7B1C2", accent:"#FF4658", soft:"#321D29", grid:"#252C39" },
+  light:{ bg:"#F5F7FB", panel:"#FFFFFF", border:"#DFE5EF", text:"#182033", muted:"#657187", accent:"#D91F3D", soft:"#FCE8EC", grid:"#E9EDF4" }
 };
-const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]));
-const svgStart = (w,h,t) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs><style>
-@keyframes pop{0%,8%{opacity:0;transform:translateY(7px)}22%,78%{opacity:1;transform:translateY(0)}92%,100%{opacity:0}}
-@keyframes sweep{0%,15%{opacity:0;transform:translateX(-40px)}35%,75%{opacity:.55;transform:translateX(500px)}100%{opacity:0;transform:translateX(800px)}}
-.tile{animation:pop 12s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-@media(prefers-reduced-motion:reduce){.tile{animation:none;opacity:1;transform:none}.sweep{display:none}}
-</style></defs><rect width="100%" height="100%" rx="22" fill="${t.bg}"/><rect x="1" y="1" width="${w-2}" height="${h-2}" rx="21" fill="none" stroke="${t.border}"/> `;
-const svgEnd = `</svg>`;
-function squareGrid(x,y,cols,rows,size,gap,t,seed=0){
- let s="";
- for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
-  const v=(r*17+c*13+seed*7)%19, color=v<3?t.empty:v<8?t.mid:v<14?t.accent:t.bright;
-  s+=`<rect class="tile" style="animation-delay:${((r*cols+c)%90)*.035}s" x="${x+c*(size+gap)}" y="${y+r*(size+gap)}" width="${size}" height="${size}" rx="2.4" fill="${color}"/>`;
- }
- return s;
+const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const text = (x,y,value,size=18,color="text",weight=400,extra="") =>
+  `<text x="${x}" y="${y}" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="${size}" font-weight="${weight}" fill="{${color}}" ${extra}>${esc(value)}</text>`;
+const rect = (x,y,w,h,fill="panel",stroke="border",r=16) =>
+  `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="{${fill}}" stroke="{${stroke}}"/>`;
+function start(w,h,t){
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+ <defs><linearGradient id="glow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${t.accent}" stop-opacity=".25"/><stop offset="1" stop-color="${t.accent}" stop-opacity="0"/></linearGradient></defs>
+ <rect width="100%" height="100%" rx="24" fill="${t.bg}"/><rect x="1" y="1" width="${w-2}" height="${h-2}" rx="23" fill="none" stroke="${t.border}"/>
+ <style>text{letter-spacing:.1px}</style>`.replaceAll("{text}",t.text).replaceAll("{muted}",t.muted).replaceAll("{accent}",t.accent).replaceAll("{panel}",t.panel).replaceAll("{border}",t.border).replaceAll("{soft}",t.soft).replaceAll("{grid}",t.grid);
 }
-function card(name,render){for(const [mode,t] of Object.entries(themes)){const body=render(t);const w=body.w,h=body.h;writeFile(`${out}/${name}.${mode}.svg`,svgStart(w,h,t)+body.content+svgEnd);}}
+function save(name,draw){
+ for(const [mode,t] of Object.entries(themes)){
+  const {w,h,body}=draw(t);
+  const svg=start(w,h,t)+body+"</svg>";
+  await writeFile(`${out}/${name}.${mode}.svg`,svg);
+ }
+}
 const avatarPath="profile/data/avatar.png";
 let avatar="";
-if(existsSync(avatarPath)){const b=await readFile(avatarPath);avatar=`<image href="data:image/png;base64,${b.toString("base64")}" x="52" y="48" width="300" height="300" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatarClip)"/>`;}
-card("header",t=>({w:1280,h:420,content:`<defs><clipPath id="avatarClip"><circle cx="202" cy="198" r="150"/></clipPath></defs><circle cx="202" cy="198" r="154" fill="${t.accent}" opacity=".2"/>${avatar || squareGrid(65,65,16,16,16,3,t,4)}<text x="430" y="158" font-family="monospace" font-size="70" font-weight="800" letter-spacing="5" fill="${t.text}">${esc(config.name)}</text><rect class="sweep" x="425" y="90" width="330" height="90" fill="${t.bright}" opacity=".18"/><text x="434" y="220" font-family="monospace" font-size="23" fill="${t.accent}">${esc(config.role)}</text><text x="434" y="264" font-family="monospace" font-size="19" fill="${t.muted}">${esc(config.location)} · Building useful software</text><text x="434" y="330" font-family="monospace" font-size="14" fill="${t.muted}">FULL-STACK DEVELOPMENT  /  AI  /  OPEN SOURCE</text>${squareGrid(930,270,22,5,10,4,t,9)}`}));
-const aboutLines=["Building practical full-stack applications","Exploring machine learning and explainable AI","Developing tools that solve real-world problems","Learning, shipping and improving every day"];
-card("about",t=>({w:1280,h:260,content:`<text x="42" y="52" font-family="monospace" font-size="20" fill="${t.accent}">$ git log --graph --oneline</text><path d="M55 80 V220" stroke="${t.accent}" stroke-width="3" stroke-linecap="round"/>${aboutLines.map((line,i)=>`<circle cx="55" cy="${100+i*38}" r="6" fill="${t.bright}"/><text x="78" y="${105+i*38}" font-family="monospace" font-size="16" fill="${t.muted}">${["a91c2f1","7bd20e4","c42f18a","d1e8b73"][i]}</text><text x="165" y="${105+i*38}" font-family="monospace" font-size="17" fill="${t.text}">${esc(line)}${i===0?" (HEAD -> main)":""}</text>`).join("")}`}));
-card("stack",t=>({w:1280,h:220,content:`<text x="42" y="48" font-family="monospace" font-size="20" fill="${t.accent}">TECH STACK / TOOLBOX</text>${config.stack.map((item,i)=>{const x=42+(i%8)*151,y=72+Math.floor(i/8)*68;return `<rect class="tile" style="animation-delay:${i*.08}s" x="${x}" y="${y}" width="136" height="52" rx="9" fill="${t.empty}" stroke="${t.border}"/><text x="${x+68}" y="${y+32}" text-anchor="middle" font-family="monospace" font-size="14" fill="${t.text}">${esc(item)}</text>`;}).join("")}`}));
-const stats=[["PUBLIC REPOS",data.stats.repositories],["STARS",data.stats.stars],["FOLLOWERS",data.user.followers],["PUSH EVENTS / 90D",data.stats.pushesLast90Days],["PULL REQUESTS",data.stats.prs ?? "—"],["ISSUES",data.stats.issues ?? "—"]];
-card("stats",t=>({w:630,h:310,content:`<text x="32" y="48" font-family="monospace" font-size="20" fill="${t.accent}">GITHUB / PUBLIC METRICS</text>${stats.map(([label,val],i)=>{const x=32+(i%2)*300,y=85+Math.floor(i/2)*70;const n=Number(val)||0;const blocks=Math.min(8,Math.ceil(Math.log10(n+1)*2));return `<text x="${x}" y="${y}" font-family="monospace" font-size="12" fill="${t.muted}">${label}</text><text x="${x}" y="${y+30}" font-family="monospace" font-size="26" font-weight="bold" fill="${t.text}">${esc(val)}</text>${Array.from({length:blocks},(_,j)=>`<rect class="tile" style="animation-delay:${(i*8+j)*.04}s" x="${x+j*18}" y="${y+39}" width="13" height="8" rx="2" fill="${t.accent}"/>`).join("")}`;}).join("")}<text x="32" y="294" font-family="monospace" font-size="10" fill="${t.muted}">Public GitHub data · fetched ${esc(data.fetchedAt.slice(0,10))}</text>`}));
-const langs=data.languages.slice(0,5);
-card("languages",t=>({w:630,h:310,content:`<text x="32" y="48" font-family="monospace" font-size="20" fill="${t.accent}">LANGUAGE COMPOSITION</text>${squareGrid(32,76,20,7,20,5,t,11)}<text x="32" y="270" font-family="monospace" font-size="10" fill="${t.muted}">Estimated from public non-fork repository sizes</text>${langs.map((l,i)=>`<circle cx="350" cy="${100+i*32}" r="6" fill="${[t.accent,t.bright,t.mid,t.muted,t.text][i]}"/><text x="368" y="${105+i*32}" font-family="monospace" font-size="14" fill="${t.text}">${esc(l.name)} · ${l.percent}%</text>`).join("")}`}));
-const days=data.contributionCalendar?.weeks?.flatMap(w=>w.contributionDays)||Object.entries(data.publicActivityByDay).map(([date,contributionCount])=>({date,contributionCount}));
-card("streak",t=>({w:1280,h:230,content:`<text x="42" y="48" font-family="monospace" font-size="20" fill="${t.accent}">CONTRIBUTION ACTIVITY</text>${days.length?days.slice(-364).map((d,i)=>{const x=42+(i%52)*22,y=72+Math.floor(i/52)*22;const fill=d.contributionCount===0?t.empty:d.contributionCount<3?t.mid:d.contributionCount<7?t.accent:t.bright;return `<rect class="tile" style="animation-delay:${(i%90)*.01}s" x="${x}" y="${y}" width="16" height="16" rx="3" fill="${fill}"/>`;}).join(""):squareGrid(42,72,52,7,16,6,t,5)}<text x="42" y="216" font-family="monospace" font-size="12" fill="${t.muted}">${data.contributionCalendar?data.contributionCalendar.totalContributions+" contributions in 2026":"Public events snapshot · full contribution calendar unavailable"}</text>`}));
-card("projects",t=>({w:1280,h:320,content:`<text x="42" y="48" font-family="monospace" font-size="20" fill="${t.accent}">SELECTED BUILDS / PROJECTS</text>${config.projects.filter(p=>!p.private).map((p,i)=>{const x=42+(i%2)*610,y=75+Math.floor(i/2)*112;return `<rect x="${x}" y="${y}" width="580" height="92" rx="12" fill="${t.empty}" stroke="${t.border}"/><text x="${x+20}" y="${y+30}" font-family="monospace" font-size="18" font-weight="bold" fill="${t.text}">${esc(p.name)}</text><text x="${x+20}" y="${y+54}" font-family="monospace" font-size="12" fill="${t.muted}">${esc(p.description.slice(0,68))}</text><text x="${x+20}" y="${y+76}" font-family="monospace" font-size="11" fill="${t.accent}">${esc(p.language)} · ${esc(p.tags.join(" / "))}</text>`;}).join("")}`}));
-card("footer",t=>({w:1280,h:110,content:`<text x="42" y="42" font-family="monospace" font-size="16" fill="${t.accent}">$ git push origin main</text>${squareGrid(42,60,50,1,14,5,t,14)}<text x="950" y="73" font-family="monospace" font-size="15" fill="${t.muted}">Everything up-to-date ✓</text>`}));
-// SVG card renderer for the profile README.\nconsole.log("Rendered light and dark SVG cards.");
+if(existsSync(avatarPath)){
+ const b=await readFile(avatarPath);
+ avatar=`<image href="data:image/png;base64,${b.toString("base64")}" x="62" y="55" width="260" height="260" preserveAspectRatio="xMidYMid slice" clip-path="url(#portrait)"/>`;
+}
+await save("header",t=>({w:1280,h:390,body:`
+ <defs><clipPath id="portrait"><circle cx="192" cy="185" r="130"/></clipPath></defs>
+ <circle cx="192" cy="185" r="143" fill="url(#glow)"/><circle cx="192" cy="185" r="134" fill="${t.soft}" stroke="${t.accent}" stroke-width="3"/>
+ ${avatar || `<text x="192" y="205" text-anchor="middle" font-size="76" font-weight="800" fill="${t.accent}">MR</text>`}
+ <text x="390" y="140" font-size="47" font-weight="800" fill="${t.text}">${esc(config.fullName)}</text>
+ <rect x="392" y="164" width="82" height="5" rx="2" fill="${t.accent}"/>
+ <text x="390" y="215" font-size="23" font-weight="600" fill="${t.accent}">${esc(config.role)}</text>
+ <text x="390" y="255" font-size="18" fill="${t.muted}">${esc(config.location)}  •  Building useful digital experiences</text>
+ <text x="390" y="310" font-size="13" font-weight="700" letter-spacing="2" fill="${t.muted}">DEVELOPMENT  /  ARTIFICIAL INTELLIGENCE  /  PROBLEM SOLVING</text>
+ <g opacity=".75">${Array.from({length:7},(_,r)=>Array.from({length:18},(_,c)=>`<rect x="${900+c*18}" y="${65+r*18}" width="11" height="11" rx="3" fill="${(r+c)%4===0?t.accent:t.grid}" opacity="${.35+((r*3+c)%5)*.12}"/>`).join("")).join("")}</g>
+ `}));
+await save("about",t=>({w:1280,h:270,body:`
+ ${text(38,48,"01  /  ABOUT ME",19,"accent",800)}
+ ${text(38,95,"I turn ideas into practical, reliable software.",29,"text",750)}
+ ${text(38,139,"Full-stack development, desktop applications and AI-powered solutions.",18,"muted")}
+ ${text(38,181,"I enjoy learning new technologies, solving real-world problems and building",17,"muted")}
+ ${text(38,210,"products with thoughtful user experiences.",17,"muted")}
+ ${rect(910,75,320,145,"soft","border",16)}
+ ${text(940,116,"CURRENT FOCUS",13,"accent",800)}
+ ${text(940,151,"Full-stack + AI",24,"text",700)}
+ ${text(940,184,"Learn  •  Build  •  Improve",14,"muted")}
+ `}));
+await save("stats",t=>{
+ const s=[["PUBLIC REPOSITORIES",data.stats.repositories],["TOTAL STARS",data.stats.stars],["FOLLOWERS",data.user.followers],["PUBLIC GISTS",data.user.publicGists]];
+ return {w:1280,h:230,body:`
+ ${text(38,48,"02  /  GITHUB AT A GLANCE",19,"accent",800)}
+ ${s.map(([label,value],i)=>{const x=38+i*310;return `${rect(x,75,286,112,"panel","border",15)}${text(x+20,112,label,12,"muted",700)}${text(x+20,158,value,34,"text",800)}`;}).join("")}
+ ${text(40,215,"Live public profile data • refreshed automatically",12,"muted")}
+ `};
+});
+await save("projects",t=>({w:1280,h:490,body:`
+ ${text(38,48,"03  /  SELECTED PROJECTS",19,"accent",800)}
+ ${config.projects.map((p,i)=>{const x=38+(i%2)*610,y=72+Math.floor(i/2)*128;return `
+ ${rect(x,y,582,108,"panel","border",15)}
+ <circle cx="${x+30}" cy="${y+31}" r="13" fill="${t.soft}" stroke="${t.accent}"/>
+ <text x="${x+30}" y="${y+36}" text-anchor="middle" font-size="13" font-weight="800" fill="${t.accent}">${i+1}</text>
+ <text x="${x+56}" y="${y+36}" font-size="19" font-weight="750" fill="${t.text}">${esc(p.name)}</text>
+ <text x="${x+22}" y="${y+67}" font-size="13" fill="${t.muted}">${esc(p.description.slice(0,75))}</text>
+ <text x="${x+22}" y="${y+91}" font-size="11" font-weight="700" fill="${t.accent}">${esc(p.language)}  •  ${esc(p.tags.join("  /  "))}</text>`;}).join("")}
+ `}));
+await save("activity",t=>{
+ const days=data.contributionCalendar?.weeks?.flatMap(w=>w.contributionDays)||[];
+ const cells=days.slice(-364);
+ const grid=cells.length?cells.map((d,i)=>{const x=40+(i%52)*23,y=78+Math.floor(i/52)*22;const level=d.contributionCount===0?0:d.contributionCount<3?1:d.contributionCount<6?2:d.contributionCount<10?3:4;const fills=[t.grid,"#6F2738","#B72B45",t.accent,"#FF8A98"];return `<rect x="${x}" y="${y}" width="16" height="15" rx="3" fill="${fills[level]}"><title>${esc(d.date)}: ${d.contributionCount} contributions</title></rect>`;}).join(""):"";
+ return {w:1280,h:250,body:`
+ ${text(38,48,"04  /  CONTRIBUTION ACTIVITY",19,"accent",800)}
+ ${cells.length?grid:`<text x="40" y="115" font-size="17" fill="${t.muted}">Contribution calendar is not available yet. Check GitHub activity directly.</text>`}
+ ${text(40,228,data.contributionCalendar?`${data.contributionCalendar.totalContributions} contributions in 2026`:"Contribution data unavailable",13,"muted")}
+ `};
+});
+await save("footer",t=>({w:1280,h:105,body:`
+ <text x="40" y="44" font-size="16" font-weight="700" fill="${t.accent}">Thanks for visiting my GitHub profile.</text>
+ <text x="40" y="73" font-size="13" fill="${t.muted}">Open to learning, collaboration and building meaningful products.</text>
+ <text x="1235" y="62" text-anchor="end" font-size="12" fill="${t.muted}">@${esc(config.username)}</text>
+ `}));
+console.log("Rendered six polished profile cards in dark and light themes.");
