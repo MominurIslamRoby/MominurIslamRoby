@@ -34,8 +34,8 @@ let avatar='<text x="192" y="205" text-anchor="middle" font-size="76" font-weigh
 if(existsSync(avatarPath)) avatar=await readFile(avatarPath,"utf8");
 await save("header",t=>({w:1280,h:390,body:`
  
- <circle cx="192" cy="185" r="143" fill="url(#glow)"/><circle cx="192" cy="185" r="134" fill="${t.soft}" stroke="${t.accent}" stroke-width="3"/>
- ${avatar}
+ <rect x="42" y="12" width="300" height="300" rx="12" fill="#F8F0ED" stroke="${t.border}" stroke-width="1"/>
+ <g transform="translate(42 12) scale(.833333) translate(0 0)"><rect width="360" height="360" fill="#F8F0ED"/>${avatar}</g>
  <text x="390" y="140" font-size="47" font-weight="800" fill="${t.text}">${esc(config.fullName)}</text>
  <rect x="392" y="164" width="82" height="5" rx="2" fill="${t.accent}"/>
  <text x="390" y="215" font-size="23" font-weight="600" fill="${t.accent}">${esc(config.role)}</text>
