@@ -23,6 +23,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
@@ -33,12 +35,22 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Render SVG cards
         run: node profile/render.mjs
-      - name: Commit generated cards and data
+      - name: Commit generated cards safely
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md profile/cards
-          if ! git diff --cached --quiet; then
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            git add README.md profile/cards
+            if git diff --cached --quiet; then
+              echo "Cards are already up to date."
+              exit 0
+            fi
             git commit -m "chore: refresh animated profile cards"
-            git push
-          fi
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push raced with another commit; rebasing and retrying."
+          done
+          echo "Could not push generated cards after three attempts."
+          exit 1
