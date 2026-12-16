@@ -33,14 +33,14 @@ jobs:
         run: node profile/fetch.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Render SVG cards
-        run: node profile/render.mjs
-      - name: Commit generated cards safely
+      - name: Regenerate and commit cards safely
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for attempt in 1 2 3; do
-            git pull --rebase origin main
+            git fetch origin main
+            git reset --hard origin/main
+            node profile/render.mjs
             git add README.md profile/cards
             if git diff --cached --quiet; then
               echo "Cards are already up to date."
@@ -50,7 +50,7 @@ jobs:
             if git push origin HEAD:main; then
               exit 0
             fi
-            echo "Push raced with another commit; rebasing and retrying."
+            echo "Push raced with another commit; regenerating from the latest main."
           done
           echo "Could not push generated cards after three attempts."
           exit 1
