@@ -24,7 +24,7 @@ function start(w,h,t){
 function save(name,draw){
  for(const [mode,t] of Object.entries(themes)){
   const {w,h,body}=draw(t);
-  const svg=start(w,h,t)+body+"</svg>";
+  const svg=(start(w,h,t)+body+"</svg>").replaceAll("{text}",t.text).replaceAll("{muted}",t.muted).replaceAll("{accent}",t.accent).replaceAll("{panel}",t.panel).replaceAll("{border}",t.border).replaceAll("{soft}",t.soft).replaceAll("{grid}",t.grid);
   await writeFile(`${out}/${name}.${mode}.svg`,svg);
  }
 }
