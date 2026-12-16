@@ -39,16 +39,15 @@
   ],
   "projects": [
     {
-      "name": "ExplainCXR",
-      "url": "https://github.com/MominurIslamRoby/ExplainCXR",
-      "description": "Explainable multi-label chest X-ray research framework.",
-      "language": "Python",
+      "name": "Scientific Calculator",
+      "url": "https://github.com/MominurIslamRoby/scientific-calculator",
+      "description": "A browser-based scientific calculator with DEG/RAD modes.",
+      "language": "JavaScript",
       "tags": [
-        "Deep Learning",
-        "PyTorch",
-        "Research"
-      ],
-      "private": true
+        "React",
+        "Vite",
+        "Tailwind"
+      ]
     },
     {
       "name": "Jonoshomadhan",
