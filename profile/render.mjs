@@ -21,7 +21,7 @@ function start(w,h,t){
  <rect width="100%" height="100%" rx="24" fill="${t.bg}"/><rect x="1" y="1" width="${w-2}" height="${h-2}" rx="23" fill="none" stroke="${t.border}"/>
  <style>text{letter-spacing:.1px}</style>`.replaceAll("{text}",t.text).replaceAll("{muted}",t.muted).replaceAll("{accent}",t.accent).replaceAll("{panel}",t.panel).replaceAll("{border}",t.border).replaceAll("{soft}",t.soft).replaceAll("{grid}",t.grid);
 }
-function save(name,draw){
+async function save(name,draw){
  for(const [mode,t] of Object.entries(themes)){
   const {w,h,body}=draw(t);
   const svg=(start(w,h,t)+body+"</svg>").replaceAll("{text}",t.text).replaceAll("{muted}",t.muted).replaceAll("{accent}",t.accent).replaceAll("{panel}",t.panel).replaceAll("{border}",t.border).replaceAll("{soft}",t.soft).replaceAll("{grid}",t.grid);
