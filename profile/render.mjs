@@ -30,61 +30,9 @@ async function save(name,draw){
  }
 }
 const avatarPath="profile/data/avatar.png";
-function paeth(a,b,c){
- const p=a+b-c,pa=Math.abs(p-a),pb=Math.abs(p-b),pc=Math.abs(p-c);
- return pa<=pb&&pa<=pc?a:pb<=pc?b:c;
-}
-function decodePng(buffer){
- if(buffer.toString("hex",0,8)!=="89504e470d0a1a0a") throw new Error("Avatar is not a PNG");
- let width=0,height=0,bitDepth=0,colorType=0,interlace=0;
- const chunks=[]; let offset=8;
- while(offset<buffer.length){
-  const length=buffer.readUInt32BE(offset); const type=buffer.toString("ascii",offset+4,offset+8);
-  const data=buffer.subarray(offset+8,offset+8+length); offset+=12+length;
-  if(type==="IHDR"){width=data.readUInt32BE(0);height=data.readUInt32BE(4);bitDepth=data[8];colorType=data[9];interlace=data[12];}
-  if(type==="IDAT") chunks.push(data);
-  if(type==="IEND") break;
- }
- if(bitDepth!==8||interlace!==0||![2,6].includes(colorType)) throw new Error("Unsupported PNG format for dot portrait");
- const channels=colorType===6?4:3, stride=width*channels;
- const raw=inflateSync(Buffer.concat(chunks)); const pixels=Buffer.alloc(height*stride);
- let pos=0;
- for(let y=0;y<height;y++){
-  const filter=raw[pos++];
-  for(let x=0;x<stride;x++){
-   const value=raw[pos++],left=x>=channels?pixels[y*stride+x-channels]:0;
-   const up=y?pixels[(y-1)*stride+x]:0,upperLeft=y&&x>=channels?pixels[(y-1)*stride+x-channels]:0;
-   const predictor=filter===0?0:filter===1?left:filter===2?up:filter===3?Math.floor((left+up)/2):filter===4?paeth(left,up,upperLeft):0;
-   pixels[y*stride+x]=(value+predictor)&255;
-  }
- }
- return {width,height,channels,stride,pixels};
-}
-function makeDotPortrait(path){
- if(!existsSync(path)) return `<text x="192" y="205" text-anchor="middle" font-size="76" font-weight="800" fill="#FF4658">MR</text>`;
- try{
-  const img=decodePng(readFileSync(path));
-  const count=72, size=260, step=size/count, radius=size/2;
-  const dots=[];
-  for(let row=0;row<count;row++) for(let col=0;col<count;col++){
-   const dx=(col+.5-count/2)*step,dy=(row+.5-count/2)*step;
-   if(dx*dx+dy*dy>radius*radius) continue;
-   const sx=Math.min(img.width-1,Math.floor((col+.5)*img.width/count));
-   const sy=Math.min(img.height-1,Math.floor((row+.5)*img.height/count));
-   const p=sy*img.stride+sx*img.channels;
-   const r=img.pixels[p],g=img.pixels[p+1],b=img.pixels[p+2];
-   const luminance=.2126*r+.7152*g+.0722*b;
-   const dotRadius=1.15+(luminance/255)*.45;
-   dots.push(`<circle cx="${(62+(col+.5)*step).toFixed(2)}" cy="${(55+(row+.5)*step).toFixed(2)}" r="${dotRadius.toFixed(2)}" fill="rgb(${r},${g},${b})"/>`);
-  }
-  return `<g aria-label="Dot-matrix portrait">${dots.join("")}</g>`;
- }catch(error){
-  console.warn("Could not create dot portrait:",error.message);
-  return `<text x="192" y="205" text-anchor="middle" font-size="76" font-weight="800" fill="#FF4658">MR</text>`;
- }
-}
-import { readFileSync } from "node:fs";
-const avatar=makeDotPortrait(avatarPath);
+const avatarPath="profile/data/dot-portrait.svg";
+let avatar='<text x="192" y="205" text-anchor="middle" font-size="76" font-weight="800" fill="#FF4658">MR</text>';
+if(existsSync(avatarPath)) avatar=await readFile(avatarPath,"utf8");
 await save("header",t=>({w:1280,h:390,body:`
  
  <circle cx="192" cy="185" r="143" fill="url(#glow)"/><circle cx="192" cy="185" r="134" fill="${t.soft}" stroke="${t.accent}" stroke-width="3"/>
